@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 20 Unlocked</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    .fade-transition {
+      transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <audio id="bg-music" loop></audio>
+
+  <main class="w-full max-w-lg mx-auto my-8">
+
+    <!-- SCREEN 1: COUNTDOWN & VERIFIKASI 2006 -->
+    <section id="screen-1" class="fade-transition opacity-100 scale-100 bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-indigo-500/10 text-indigo-400 mb-4 border border-indigo-500/20 text-xl">
+        🔒
+      </div>
+      <h1 class="text-xl font-bold tracking-tight text-white mb-2">System Gatekeeper</h1>
+      <p class="text-sm text-slate-400 mb-6">Dokumen ini dikunci khusus untuk edisi 2 Desember 2026.</p>
+
+      <div id="countdown-box" class="hidden mb-6 p-4 rounded-xl bg-slate-950 border border-amber-500/30">
+        <p class="text-xs text-amber-400 uppercase tracking-wider font-semibold mb-2">Akses Terbuka Dalam:</p>
+        <div id="timer-display" class="text-2xl font-mono font-bold text-white tracking-widest">
+          00:00:00
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Balik lagi pas tepat jam 00:00 WIB ya.</p>
+      </div>
+
+      <form id="form-gatekeeper" onsubmit="handleScreen1(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-2">Masukkan tahun kelahiranmu (YYYY) untuk verifikasi:</label>
+          <input 
+            type="number" 
+            id="birthyear-input" 
+            placeholder="Contoh: 2000" 
+            required 
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-center font-mono text-lg"
+          />
+          <p id="error-msg" class="text-xs text-rose-400 mt-2 hidden">Kode tahun salah. Coba cek KTP lagi.</p>
+        </div>
+        <button 
+          type="submit" 
+          class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl text-sm transition duration-200 shadow-lg shadow-indigo-600/20 active:scale-[0.98]"
+        >
+          Verify & Continue &rarr;
+        </button>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: PILIH LAGU ATMOSFER -->
+    <section id="screen-2" class="fade-transition opacity-0 scale-95 hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-indigo-500/10 text-indigo-400 mb-4 border border-indigo-500/20 text-xl">
+        🎧
+      </div>
+      <p class="text-xs text-emerald-400 font-mono mb-1">✓ Identity Verified (Cohort 2006)</p>
+      <h2 class="text-xl font-bold tracking-tight text-white mb-2">Pilih Lagu Pengantar</h2>
+      <p class="text-sm text-slate-400 mb-6">Pilih lagu yang mau kamu setel untuk membuka halaman utamanya:</p>
+
+      <div class="space-y-3 mb-6 text-left">
+        <button 
+          onclick="playAndProceed('song1.m4a')" 
+          class="w-full p-4 bg-slate-950 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-xl transition duration-200 group flex items-center justify-between"
+        >
+          <div>
+            <p class="text-sm font-semibold text-slate-200 group-hover:text-indigo-400 transition">01. Selamat Ulang Tahun-Jamrud</p>
+            <p class="text-xs text-slate-500">Vibe merayakan hari spesial</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-slate-900 group-hover:bg-indigo-600 flex items-center justify-center text-xs text-slate-400 group-hover:text-white transition">▶</span>
+        </button>
+
+        <button 
+          onclick="playAndProceed('song2.m4a')" 
+          class="w-full p-4 bg-slate-950 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-xl transition duration-200 group flex items-center justify-between"
+        >
+          <div>
+            <p class="text-sm font-semibold text-slate-200 group-hover:text-indigo-400 transition">02. Beranjak Dewasa-Nadin Amizah</p>
+            <p class="text-xs text-slate-500">Santai masuk kepala dua</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-slate-900 group-hover:bg-indigo-600 flex items-center justify-center text-xs text-slate-400 group-hover:text-white transition">▶</span>
+        </button>
+
+        <button 
+          onclick="playAndProceed('song3.m4a')" 
+          class="w-full p-4 bg-slate-950 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-xl transition duration-200 group flex items-center justify-between"
+        >
+          <div>
+            <p class="text-sm font-semibold text-slate-200 group-hover:text-indigo-400 transition">03. Semua Aku Dirayakan-Nadin Amizah</p>
+            <p class="text-xs text-slate-500">Upbeat ringan, no drama</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-slate-900 group-hover:bg-indigo-600 flex items-center justify-center text-xs text-slate-400 group-hover:text-white transition">▶</span>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500">Pastikan volume HP/laptop sudah menyala.</p>
+    </section>
+
+    <!-- SCREEN 3: HALAMAN UTAMA -->
+    <section id="screen-3" class="fade-transition opacity-0 scale-95 hidden space-y-6">
+      
+      <!-- 1. Hero Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl text-center relative overflow-hidden">
+        <div class="inline-block px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono mb-4">
+          02 DESEMBER 2026 // LEVEL 20 UNLOCKED
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+          Happy 20th Birthday! 🎉
+        </h1>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Selamat resmi masuk kepala dua. Semoga di umur yang baru ini semua urusan dilancarkan, makin sehat, dan hal-hal baik selalu gampang nemuin jalannya ke kamu.
+        </p>
+      </div>
+
+      <!-- 2. Timeline 3 Titik Positif -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <h2 class="text-base font-bold text-white mb-5 flex items-center gap-2">
+          <span>📍</span> Mini Log & Timeline
+        </h2>
+        <div class="relative border-l border-slate-800 ml-3 space-y-6">
+          <div class="ml-6 relative">
+            <span class="w-3 h-3 bg-indigo-500 rounded-full absolute -left-[30px] top-1.5 ring-4 ring-slate-900"></span>
+            <h3 class="text-sm font-semibold text-slate-200">Titik 01 — Awal Kenal</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Pertama kali mulai ngobrol secara online. Dari obrolan random sampai akhirnya sering tukar cerita.
+            </p>
+          </div>
+          <div class="ml-6 relative">
+            <span class="w-3 h-3 bg-indigo-500 rounded-full absolute -left-[30px] top-1.5 ring-4 ring-slate-900"></span>
+            <h3 class="text-sm font-semibold text-slate-200">Titik 02 — Momen Seru</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Banyak hal konyol dan diskusi acak yang selalu seru buat dibahas tiap kali lagi sempat online bareng.
+            </p>
+          </div>
+          <div class="ml-6 relative">
+            <span class="w-3 h-3 bg-emerald-400 rounded-full absolute -left-[30px] top-1.5 ring-4 ring-slate-900"></span>
+            <h3 class="text-sm font-semibold text-emerald-400">Titik 03 — 2 Desember 2026</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Hari ini! Angka depan umur resmi ganti jadi 2. Selamat merayakan versi terbaru dari dirimu sendiri.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Bukti Transfer & Rumus Matematika -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <span>📐</span> Bukti Transfer & Pembuktian Matematis
+        </h2>
+        <p class="text-xs text-slate-400 mb-5">
+          Kenapa dikirim langsung dan nominalnya segini? Berikut penjabarannya:
+        </p>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 mb-5">
+          <img 
+            src="transfer.jpg" 
+            alt="Bukti Transfer Rp20.000" 
+            class="w-full rounded-lg object-contain max-h-72 mx-auto"
+          />
+          <p class="text-[11px] text-center text-slate-500 mt-2 font-mono">Fig 1.1 — Direct Transfer Receipt</p>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 space-y-3 text-xs text-slate-300 leading-relaxed">
+          <p>
+            <strong class="text-indigo-400">1. Premis Metode:</strong><br>
+            Jika dipasang QR code di web ini, probabilitas kamu bakal repot-repot nge-scan adalah $P(\text{Scan}) \approx 0$. Maka, <em>direct transfer</em> dipilih sebagai solusi paling efisien.
+          </p>
+          <p>
+            <strong class="text-indigo-400">2. Kalkulasi Variabel Usia:</strong><br>
+            $$\Delta t = 2026 - 2006 = 20\text{ tahun}$$
+          </p>
+          <p>
+            <strong class="text-indigo-400">3. Penentuan Nominal:</strong><br>
+            $$\text{Nominal} = 20 \times \text{Rp}1.000 = \text{Rp}20.000$$
+            *(Seribu rupiah untuk setiap tahun yang sudah kamu lewati—lumayan buat jajan kopi atau es krim hari ini).*
+          </p>
+          <p class="text-right font-mono text-emerald-400 pt-1">
+            $\therefore \text{Valid & Terbukti } (Q.E.D.)$
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. Kotak Pesan ke WhatsApp -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <span>💬</span> Titip Pesan / Request
+        </h2>
+        <p class="text-xs text-slate-400 mb-4">
+          Ada harapan, doa, atau pesan random di umur 20 ini? Tulis di bawah, nanti otomatis terkirim ke WhatsApp-ku (opsional, nggak diisi juga aman kok).
+        </p>
+
+        <textarea 
+          id="wa-message" 
+          rows="3" 
+          placeholder="Ketik pesanmu di sini..." 
+          class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500 text-sm mb-3"
+        ></textarea>
+
+        <button 
+          onclick="sendToWhatsApp()" 
+          class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-xl text-sm transition duration-200 flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20"
+        >
+          <span>Kirim ke WhatsApp</span> <span>↗</span>
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const TARGET_DATE = new Date("2025-12-02T00:00:00+07:00").getTime();
+    const VALID_YEAR = "2006";
+    const MY_WHATSAPP_NUMBER = "6285709257728"; //
+
+    const countdownBox = document.getElementById("countdown-box");
+    const gatekeeperForm = document.getElementById("form-gatekeeper");
+    const timerDisplay = document.getElementById("timer-display");
+
+    function checkTimeLock() {
+      const now = new Date().getTime();
+      const distance = TARGET_DATE - now;
+
+      if (distance > 0) {
+        countdownBox.classList.remove("hidden");
+        gatekeeperForm.classList.add("hidden");
+
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        timerDisplay.innerText = 
+          String(hours).padStart(2, '0') + ":" + 
+          String(minutes).padStart(2, '0') + ":" + 
+          String(seconds).padStart(2, '0');
+      } else {
+        countdownBox.classList.add("hidden");
+        gatekeeperForm.classList.remove("hidden");
+      }
+    }
+
+    checkTimeLock();
+    setInterval(checkTimeLock, 1000);
+
+    function handleScreen1(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById("birthyear-input").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+
+      if (inputVal !== VALID_YEAR) {
+        errorMsg.classList.remove("hidden");
+        return;
+      }
+
+      errorMsg.classList.add("hidden");
+      switchScreen("screen-1", "screen-2");
+    }
+
+    function playAndProceed(audioSrc) {
+      const audio = document.getElementById("bg-music");
+      audio.src = audioSrc;
+      audio.volume = 0.5;
+      audio.play().catch(err => console.log("Audio play error:", err));
+
+      switchScreen("screen-2", "screen-3");
+
+      setTimeout(() => {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      }, 650);
+    }
+
+    function switchScreen(fromId, toId) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+
+      fromEl.classList.replace("opacity-100", "opacity-0");
+      fromEl.classList.replace("scale-100", "scale-95");
+
+      setTimeout(() => {
+        fromEl.classList.add("hidden");
+        toEl.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => {
+          toEl.classList.replace("opacity-0", "opacity-100");
+          toEl.classList.replace("scale-95", "scale-100");
+        }, 50);
+      }, 600);
+    }
+
+    function sendToWhatsApp() {
+      const msg = document.getElementById("wa-message").value.trim();
+      const finalText = msg 
+        ? `Halo, makasih web ultah ke-20 nya! Pesanku: "${msg}"` 
+        : `Halo, makasih ya web ultah ke-20 & traktirannya!`;
+      
+      const encodedText = encodeURIComponent(finalText);
+      window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodedText}`, "_blank");
+    }
+  </script>
+</body>
+</html>
