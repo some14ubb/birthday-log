@@ -577,8 +577,8 @@
     function sendToWhatsApp() {
       const msg = document.getElementById("wa-message").value.trim();
       const finalText = msg 
-        ? `Halo, makasih web ultah ke-20 nya! Pesanku: "${msg}"` 
-        : `Halo, makasih ya web ultah ke-20 & traktirannya!`;
+        ? `"${msg}"` 
+        : ``;
       
       const encodedText = encodeURIComponent(finalText);
       window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodedText}`, "_blank");
